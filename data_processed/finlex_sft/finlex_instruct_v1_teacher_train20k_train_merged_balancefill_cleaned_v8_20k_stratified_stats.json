@@ -1,0 +1,82 @@
+{
+  "input_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8.jsonl",
+  "output_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_stratified.jsonl",
+  "seed": 42,
+  "input_rows": 22103,
+  "output_rows": 20000,
+  "target_size": 20000,
+  "strata_count": 21,
+  "input_distribution": {
+    "domain": {
+      "employment": 10440,
+      "housing": 5601,
+      "welfare": 6062
+    },
+    "question_type": {
+      "fact_definition": 4632,
+      "statute_localization": 4125,
+      "grounded_answer": 4469,
+      "scenario_application": 5124,
+      "temporal_sensitivity": 419,
+      "answerability_refusal": 1670,
+      "multi_turn_follow_up": 1664
+    },
+    "request_kind": {
+      "standard": 18769,
+      "negative": 1670,
+      "multi_turn": 1664
+    },
+    "answerability": {
+      "answerable": 20433,
+      "insufficient_evidence": 1670
+    }
+  },
+  "output_distribution": {
+    "domain": {
+      "employment": 9447,
+      "welfare": 5485,
+      "housing": 5068
+    },
+    "question_type": {
+      "scenario_application": 4637,
+      "statute_localization": 3732,
+      "grounded_answer": 4044,
+      "fact_definition": 4191,
+      "answerability_refusal": 1511,
+      "multi_turn_follow_up": 1506,
+      "temporal_sensitivity": 379
+    },
+    "request_kind": {
+      "standard": 16983,
+      "negative": 1511,
+      "multi_turn": 1506
+    },
+    "answerability": {
+      "answerable": 18489,
+      "insufficient_evidence": 1511
+    }
+  },
+  "allocation_by_stratum": {
+    "employment | answerability_refusal | negative | insufficient_evidence": 504,
+    "employment | fact_definition | standard | answerable": 2079,
+    "employment | grounded_answer | standard | answerable": 2066,
+    "employment | multi_turn_follow_up | multi_turn | answerable": 535,
+    "employment | scenario_application | standard | answerable": 2149,
+    "employment | statute_localization | standard | answerable": 1919,
+    "employment | temporal_sensitivity | standard | answerable": 195,
+    "housing | answerability_refusal | negative | insufficient_evidence": 507,
+    "housing | fact_definition | standard | answerable": 1004,
+    "housing | grounded_answer | standard | answerable": 905,
+    "housing | multi_turn_follow_up | multi_turn | answerable": 425,
+    "housing | scenario_application | standard | answerable": 1286,
+    "housing | statute_localization | standard | answerable": 852,
+    "housing | temporal_sensitivity | standard | answerable": 89,
+    "welfare | answerability_refusal | negative | insufficient_evidence": 500,
+    "welfare | fact_definition | standard | answerable": 1108,
+    "welfare | grounded_answer | standard | answerable": 1073,
+    "welfare | multi_turn_follow_up | multi_turn | answerable": 546,
+    "welfare | scenario_application | standard | answerable": 1202,
+    "welfare | statute_localization | standard | answerable": 961,
+    "welfare | temporal_sensitivity | standard | answerable": 95
+  }
+}

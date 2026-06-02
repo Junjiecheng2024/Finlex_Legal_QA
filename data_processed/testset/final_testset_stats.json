@@ -1,0 +1,69 @@
+{
+  "version": "testset_final_v1",
+  "benchmark_reference_date": "2026-06-01",
+  "total_domains": 3,
+  "total_reserved_laws": 18,
+  "total_slots": 495,
+  "slot_count_by_domain": {
+    "employment": 165,
+    "housing": 165,
+    "welfare": 165
+  },
+  "slot_count_by_question_type": {
+    "fact_definition": 99,
+    "grounded_answer": 99,
+    "scenario_application": 99,
+    "statute_localization": 99,
+    "temporal_sensitivity": 99
+  },
+  "slot_count_by_difficulty": {
+    "easy": 150,
+    "hard": 150,
+    "medium": 195
+  },
+  "slot_count_by_answerability": {
+    "answerable": 450,
+    "should_refuse": 45
+  },
+  "slot_count_by_question_style": {
+    "colloquial": 30,
+    "formal": 465
+  },
+  "slot_count_by_domain_bucket": {
+    "employment::fact_definition": 33,
+    "employment::grounded_answer": 33,
+    "employment::scenario_application": 33,
+    "employment::statute_localization": 33,
+    "employment::temporal_sensitivity": 33,
+    "housing::fact_definition": 33,
+    "housing::grounded_answer": 33,
+    "housing::scenario_application": 33,
+    "housing::statute_localization": 33,
+    "housing::temporal_sensitivity": 33,
+    "welfare::fact_definition": 33,
+    "welfare::grounded_answer": 33,
+    "welfare::scenario_application": 33,
+    "welfare::statute_localization": 33,
+    "welfare::temporal_sensitivity": 33
+  },
+  "slot_count_by_domain_law": {
+    "employment::1325/2014": 27,
+    "employment::162/2005": 29,
+    "employment::55/2001": 42,
+    "employment::738/2002": 36,
+    "employment::872/2019": 31,
+    "housing::1599/2009": 41,
+    "housing::339/2025": 23,
+    "housing::340/2025": 21,
+    "housing::393/2021": 27,
+    "housing::481/1995": 26,
+    "housing::843/1994": 27,
+    "welfare::1224/2004": 29,
+    "welfare::1290/2002": 25,
+    "welfare::1301/2014": 22,
+    "welfare::1412/1997": 20,
+    "welfare::417/2007": 24,
+    "welfare::568/2007": 25,
+    "welfare::675/2023": 20
+  }
+}

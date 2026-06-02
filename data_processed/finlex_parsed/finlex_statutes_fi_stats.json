@@ -1,0 +1,72 @@
+{
+  "input_zip": "data_raw/finlex/statute.zip",
+  "output_jsonl": "data_processed/finlex_parsed/finlex_statutes_fi.jsonl",
+  "expression_folder": "fin@",
+  "records_written": 59257,
+  "parse_errors": 0,
+  "skipped_other_expression": 58831,
+  "avg_section_count": 6.11,
+  "avg_body_chars": 4325.24,
+  "max_body_chars": 354637,
+  "category_distribution": [
+    [
+      "Muutossäädös",
+      35019
+    ],
+    [
+      "Uusi säädös",
+      22097
+    ],
+    [
+      "Ei tiedossa",
+      267
+    ],
+    [
+      "Kumoamissäädös",
+      1874
+    ]
+  ],
+  "examples": [
+    {
+      "source_path": "akn/fi/act/statute/1950/597/fin@/main.xml",
+      "doc_number": "597/1950",
+      "doc_title": "Laki leimaverolain muuttamisesta",
+      "category_statute_label": "Muutossäädös",
+      "section_count": 16,
+      "body_preview": "Leimaveron suorittamisesta ovat vapaat, sen lisäksi mitä jäljempänä säädetään, valtio ja valtion laitokset, kansaneläkelaitos, postisäästöpankki sekä Suomen pankki ynnä virka-asioissa valtion viranomaiset.\nMikäli ei tässä laissa toisin sääd"
+    },
+    {
+      "source_path": "akn/fi/act/statute/1950/213/fin@/main.xml",
+      "doc_number": "213/1950",
+      "doc_title": "Laki perintö- ja lahjaverolain muuttamisesta.",
+      "category_statute_label": "Muutossäädös",
+      "section_count": 4,
+      "body_preview": "Veronalaisesta perintöosuudesta saavat vähentää:\nperinnönjättäjän puoliso 400,000 markkaa;\nsellainen perinnönjättäjän lapsi tai ottolapsi tahi näiden rintaperillinen, joka verovelvollisuuden alkaessa ei ole täyttänyt kahtakymmentäyhtä vuott"
+    },
+    {
+      "source_path": "akn/fi/act/statute/1950/642/fin@/main.xml",
+      "doc_number": "642/1950",
+      "doc_title": "Valtioneuvoston päätös tapaturmavakuutuslaissa säädettyjen markkamäärien korottamisesta.",
+      "category_statute_label": "Uusi säädös",
+      "section_count": 1,
+      "body_preview": "1) 16 §:ään sisältyvän taulukon sijasta on käytettävä allaolevaa taulukkoa\nPäiväraha, kun vahingoittuneella\nHuoltoeläke\nVuosityöansio mk\nKorvausluokka\nei ole omaisia mk\non omaisia mk\nElinkorko, kun vahingoittuneella ei ole omaisia mk\nleskel"
+    },
+    {
+      "source_path": "akn/fi/act/statute/1950/452/fin@/main.xml",
+      "doc_number": "452/1950",
+      "doc_title": "Asevelvollisuuslaki",
+      "category_statute_label": "Uusi säädös",
+      "section_count": 53,
+      "body_preview": "Isänmaan ja laillisen yhteiskuntajärjestyksen puolustukseksi on jokainen Suomen mies asevelvollinen.\nVelvollisuudesta muulla tavoin osallistua isänmaan puolustukseen tai sitä avustaa on voimassa, mitä siitä on erikseen säädetty.\nAsevelvolli"
+    },
+    {
+      "source_path": "akn/fi/act/statute/1950/286/fin@/main.xml",
+      "doc_number": "286/1950",
+      "doc_title": "Laki tapaturmavakuutuslain muuttamisesta",
+      "category_statute_label": "Muutossäädös",
+      "section_count": 3,
+      "body_preview": "Työntekijän omaisella tarkoitetaan tässä laissa, mikäli 23 §:n 2 ja 4 momentin ja 25 §:n säännöksistä ei muuta johdu:\npuolisoa ja seitsemäätoista vuotta nuorempaa lasta; sekä\nseitsemäätoista vuotta vanhempaa lasta sekä vanhempia, otto- ja i"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "input_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v7.jsonl",
+  "output_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8.jsonl",
+  "dropped_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_dropped.jsonl",
+  "input_rows": 22139,
+  "output_rows": 22103,
+  "dropped_rows": 36,
+  "rows_changed_total": 1007,
+  "rows_changed": {
+    "answer": 9,
+    "question_type": 1,
+    "gold_citations": 1001
+  },
+  "drop_reasons": {
+    "temporal_law_change_comparison_unreliably_answered": 36
+  },
+  "rewrites": {
+    "answer_trim::asiakasasiakirja_documentation_sentence": 1,
+    "answer_trim::asiakasasiakirja_extra_sentence": 1,
+    "answer_trim::luotettavuus_linked_companies_sentence": 1,
+    "answer_trim::luotonantajan_asiamies_extra_sentence": 1,
+    "answer_trim::oikaisuvaatimus_other_appeal_sentence": 4,
+    "answer_trim::oikaisuvaatimus_vuokralainen_sentence_variant1": 1,
+    "answer_trim::oikaisuvaatimus_vuokralainen_sentence_variant2": 1,
+    "answer_trim::oikaisuvaatimus_vuokralainen_sentence_variant3": 1,
+    "answer_trim::oikaisuvaatimus_vuokralainen_sentence_variant4": 1,
+    "answer_trim::valtiokonttori_recovery_sentence": 1,
+    "answer_trim::valtiontuki_summary_sentence": 1,
+    "oikaisuvaatimus_citations_trimmed_to_main_moment": 4,
+    "statute_localization_citations_collapsed_to_section_level": 997,
+    "temporal_relabel_to_fact_definition": 1
+  }
+}

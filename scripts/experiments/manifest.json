@@ -1,0 +1,237 @@
+{
+  "version": "2026-05-23-rag-v2-rerun",
+  "_comment": "All RAG-relevant runs (Base/Finlex20k/RAG-SFT main results, exp3 retrieval ablation, exp3 RAG-SFT 4 variants) rerun on finlex_rag_chunks_v2.jsonl (11343 chunks = 2732 section + 8611 subsection). The two reuse_existing=true endpoints (finlex20k_rag, rag_sft_rag) point to the same overwritten prediction/summary paths whose contents are now the v2 reruns.",
+  "defaults": {
+    "model_path": "models/Qwen3.5-9B",
+    "chunks_jsonl": "data_processed/finlex_chunks/finlex_rag_chunks_v2.jsonl",
+    "testset_jsonl": "data_processed/testset/final_testset_slots.jsonl",
+    "ablation_data_root": "data_processed/finlex_sft/ablation",
+    "ablation_output_root": "outputs/ablation/exp3",
+    "train_script": "scripts/train/run_qwen35_9b_bf16_lora.py",
+    "rag_eval_script": "scripts/eval/eval_final_testset_rag.py",
+    "score_script": "scripts/eval/score_final_testset_auto.py",
+    "train_args": {
+      "max_length": 4128,
+      "num_train_epochs": 1.0,
+      "batch_size": 1,
+      "grad_accum": 8,
+      "learning_rate": 0.0002,
+      "warmup_ratio": 0.03,
+      "weight_decay": 0.0,
+      "logging_steps": 5,
+      "save_strategy": "steps",
+      "save_steps": 250,
+      "save_total_limit": 3,
+      "seed": 42,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05
+    }
+  },
+  "retrieval_ablation": {
+    "description": "Isolate the contribution of BM25, chargram matching, reranking, and route-aware retrieval while keeping the chunk set and benchmark fixed.",
+    "systems": [
+      {
+        "id": "base",
+        "label": "Base",
+        "model_path": "models/Qwen3.5-9B",
+        "adapter_path": null,
+        "report_group": "main"
+      },
+      {
+        "id": "finlex20k",
+        "label": "Finlex 20k",
+        "model_path": "models/Qwen3.5-9B",
+        "adapter_path": "outputs/checkpoints/exp2_qwen35_9b_finlex_instruct_20k_bf16_lora",
+        "report_group": "appendix"
+      }
+    ],
+    "runs": [
+      {
+        "id": "rag_v1_legacy",
+        "label": "Legacy lexical baseline (3097 lexical)",
+        "retrieval_backend": "lexical",
+        "retrieval_preset": "hybrid_full",
+        "chunks_jsonl": "data_processed/finlex_chunks/finlex_chunks_v0.jsonl",
+        "fixed_top_k": 5
+      },
+      {
+        "id": "bm25_only",
+        "label": "BM25 only",
+        "retrieval_preset": "bm25_only",
+        "fixed_top_k": 5
+      },
+      {
+        "id": "chargram_only",
+        "label": "Chargram only",
+        "retrieval_preset": "chargram_only",
+        "fixed_top_k": 5
+      },
+      {
+        "id": "hybrid_no_rerank",
+        "label": "BM25 + chargram, no rerank",
+        "retrieval_preset": "hybrid_no_rerank",
+        "fixed_top_k": 5
+      },
+      {
+        "id": "hybrid_no_route",
+        "label": "Hybrid rerank, no route-aware retrieval",
+        "retrieval_preset": "hybrid_no_route",
+        "fixed_top_k": 5
+      },
+      {
+        "id": "rerank_no_heading",
+        "label": "Hybrid rerank, no heading overlap",
+        "retrieval_preset": "rerank_no_heading",
+        "fixed_top_k": 0
+      },
+      {
+        "id": "rerank_no_stem",
+        "label": "Hybrid rerank, no stem overlap",
+        "retrieval_preset": "rerank_no_stem",
+        "fixed_top_k": 0
+      },
+      {
+        "id": "rerank_no_route_bonus",
+        "label": "Hybrid rerank, no route bonus",
+        "retrieval_preset": "rerank_no_route_bonus",
+        "fixed_top_k": 0
+      },
+      {
+        "id": "rerank_similarity_only",
+        "label": "Hybrid rerank, similarity only",
+        "retrieval_preset": "rerank_similarity_only",
+        "fixed_top_k": 0
+      },
+      {
+        "id": "hybrid_full",
+        "label": "Hybrid full",
+        "retrieval_preset": "hybrid_full",
+        "fixed_top_k": 0
+      }
+    ]
+  },
+  "rag_sft_ablation": {
+    "description": "Decompose retrieval-aware training into a core recipe, refusal-only augmentation, temporal-only augmentation, and the full final recipe.",
+    "datasets": [
+      {
+        "id": "no_oracle",
+        "label": "RAG-SFT no-oracle",
+        "input_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_stratified.jsonl",
+        "chunks_jsonl": "data_processed/finlex_chunks/finlex_rag_chunks_v2.jsonl",
+        "output_jsonl": "data_processed/finlex_sft/ablation/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft_no_oracle.jsonl",
+        "top_k": 5,
+        "allowed_chunk_splits": [
+          "train"
+        ],
+        "oracle_mode": "none",
+        "refusal_oversample_factor": 1,
+        "add_temporal_insufficient": false
+      },
+      {
+        "id": "core",
+        "label": "RAG-SFT oracle-only",
+        "input_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_stratified.jsonl",
+        "chunks_jsonl": "data_processed/finlex_chunks/finlex_rag_chunks_v2.jsonl",
+        "output_jsonl": "data_processed/finlex_sft/ablation/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft_core.jsonl",
+        "top_k": 5,
+        "allowed_chunk_splits": [
+          "train"
+        ],
+        "oracle_mode": "conditional",
+        "refusal_oversample_factor": 1,
+        "add_temporal_insufficient": false
+      },
+      {
+        "id": "refusal_only",
+        "label": "RAG-SFT plus refusal-only",
+        "input_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_stratified.jsonl",
+        "chunks_jsonl": "data_processed/finlex_chunks/finlex_rag_chunks_v2.jsonl",
+        "output_jsonl": "data_processed/finlex_sft/ablation/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft_refusal_only.jsonl",
+        "top_k": 5,
+        "allowed_chunk_splits": [
+          "train"
+        ],
+        "oracle_mode": "conditional",
+        "refusal_oversample_factor": 2,
+        "add_temporal_insufficient": false
+      },
+      {
+        "id": "temporal_only",
+        "label": "RAG-SFT plus temporal-only",
+        "input_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_stratified.jsonl",
+        "chunks_jsonl": "data_processed/finlex_chunks/finlex_rag_chunks_v2.jsonl",
+        "output_jsonl": "data_processed/finlex_sft/ablation/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft_temporal_only.jsonl",
+        "top_k": 5,
+        "allowed_chunk_splits": [
+          "train"
+        ],
+        "oracle_mode": "conditional",
+        "refusal_oversample_factor": 1,
+        "add_temporal_insufficient": true
+      }
+    ],
+    "systems": [
+      {
+        "id": "finlex20k_rag",
+        "label": "Finlex 20k + RAG",
+        "dataset_id": null,
+        "train_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_stratified.jsonl",
+        "adapter_path": "outputs/checkpoints/exp2_qwen35_9b_finlex_instruct_20k_bf16_lora",
+        "prediction_jsonl": "outputs/predictions/final_testset_qwen35_9b_finlex_instruct_20k_bf16_lora_rag_full.jsonl",
+        "summary_json": "outputs/tables/final_testset_qwen35_9b_finlex_instruct_20k_bf16_lora_rag_full_auto_eval_summary.json",
+        "reuse_existing": true
+      },
+      {
+        "id": "rag_sft_no_oracle_rag",
+        "label": "RAG-SFT no-oracle + RAG",
+        "dataset_id": "no_oracle",
+        "train_jsonl": "data_processed/finlex_sft/ablation/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft_no_oracle.jsonl",
+        "adapter_path": "outputs/ablation/exp3/checkpoints/exp3_qwen35_9b_finlex_instruct_20k_rag_sft_no_oracle_bf16_lora",
+        "prediction_jsonl": "outputs/ablation/exp3/predictions/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_no_oracle_bf16_lora_rag_full.jsonl",
+        "summary_json": "outputs/ablation/exp3/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_no_oracle_bf16_lora_rag_full_auto_eval_summary.json",
+        "reuse_existing": false
+      },
+      {
+        "id": "rag_sft_core_rag",
+        "label": "RAG-SFT oracle-only + RAG",
+        "dataset_id": "core",
+        "train_jsonl": "data_processed/finlex_sft/ablation/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft_core.jsonl",
+        "adapter_path": "outputs/ablation/exp3/checkpoints/exp3_qwen35_9b_finlex_instruct_20k_rag_sft_core_bf16_lora",
+        "prediction_jsonl": "outputs/ablation/exp3/predictions/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_core_bf16_lora_rag_full.jsonl",
+        "summary_json": "outputs/ablation/exp3/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_core_bf16_lora_rag_full_auto_eval_summary.json",
+        "reuse_existing": false
+      },
+      {
+        "id": "rag_sft_refusal_only_rag",
+        "label": "RAG-SFT refusal-only + RAG",
+        "dataset_id": "refusal_only",
+        "train_jsonl": "data_processed/finlex_sft/ablation/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft_refusal_only.jsonl",
+        "adapter_path": "outputs/ablation/exp3/checkpoints/exp3_qwen35_9b_finlex_instruct_20k_rag_sft_refusal_only_bf16_lora",
+        "prediction_jsonl": "outputs/ablation/exp3/predictions/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_refusal_only_bf16_lora_rag_full.jsonl",
+        "summary_json": "outputs/ablation/exp3/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_refusal_only_bf16_lora_rag_full_auto_eval_summary.json",
+        "reuse_existing": false
+      },
+      {
+        "id": "rag_sft_temporal_only_rag",
+        "label": "RAG-SFT temporal-only + RAG",
+        "dataset_id": "temporal_only",
+        "train_jsonl": "data_processed/finlex_sft/ablation/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft_temporal_only.jsonl",
+        "adapter_path": "outputs/ablation/exp3/checkpoints/exp3_qwen35_9b_finlex_instruct_20k_rag_sft_temporal_only_bf16_lora",
+        "prediction_jsonl": "outputs/ablation/exp3/predictions/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_temporal_only_bf16_lora_rag_full.jsonl",
+        "summary_json": "outputs/ablation/exp3/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_temporal_only_bf16_lora_rag_full_auto_eval_summary.json",
+        "reuse_existing": false
+      },
+      {
+        "id": "rag_sft_rag",
+        "label": "RAG-SFT + RAG",
+        "dataset_id": null,
+        "train_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft.jsonl",
+        "adapter_path": "outputs/checkpoints/exp4_qwen35_9b_finlex_instruct_20k_rag_sft_bf16_lora",
+        "prediction_jsonl": "outputs/predictions/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_bf16_lora_rag_full.jsonl",
+        "summary_json": "outputs/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_bf16_lora_rag_full_auto_eval_summary.json",
+        "reuse_existing": true
+      }
+    ]
+  }
+}

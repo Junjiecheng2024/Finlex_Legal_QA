@@ -1,0 +1,32 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Junjie Cheng
+
+The non-code content of this repository — the constructed datasets
+(`data_processed/`), the thesis text (`thesis/`), the result tables and figures
+(`outputs/`), and the manual-audit record (`manual_audit/`) — is licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+----------------------------------------------------------------------
+
+Important notes on upstream rights and data provenance:
+
+- Statutory text is derived from Finlex, the open statutory database of the
+  Finnish Ministry of Justice. Reuse of Finlex material is subject to Finlex's
+  own terms.
+- The LawInstruct-derived subset (`data_processed/lawinstruct_fi_*` and the
+  LawInstruct portion of `data_processed/mixed_sft/`) inherits the licensing of
+  the original LawInstruct release.
+- The Finlex-Instruct data is filtered synthetic supervision generated with a
+  teacher model (GPT-4o) from public Finlex provisions. It is citation-checked
+  and selectively manually inspected, but is NOT exhaustively expert-validated
+  gold data, and must not be treated as legal advice.
+
+Source code is licensed separately under the MIT License; see LICENSE.

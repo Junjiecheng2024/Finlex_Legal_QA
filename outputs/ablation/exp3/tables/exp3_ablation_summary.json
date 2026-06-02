@@ -1,0 +1,488 @@
+{
+  "retrieval_ablation": [
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "rag_v1_legacy",
+      "run_label": "Legacy lexical baseline (3097 lexical)",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_rag_v1_legacy_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4384",
+        "partial_or_better": "0.7030",
+        "law_id_accuracy": "0.4687",
+        "section_accuracy": "0.5455",
+        "wrong_law_citation_rate": "0.0545",
+        "should_refuse_accuracy": "0.3333",
+        "temporal_accuracy": "0.2828",
+        "scenario_accuracy": "0.2626"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "bm25_only",
+      "run_label": "BM25 only",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_bm25_only_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4000",
+        "partial_or_better": "0.6606",
+        "law_id_accuracy": "0.4768",
+        "section_accuracy": "0.4970",
+        "wrong_law_citation_rate": "0.0485",
+        "should_refuse_accuracy": "0.2889",
+        "temporal_accuracy": "0.2222",
+        "scenario_accuracy": "0.2121"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "chargram_only",
+      "run_label": "Chargram only",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_chargram_only_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4646",
+        "partial_or_better": "0.7455",
+        "law_id_accuracy": "0.5071",
+        "section_accuracy": "0.5677",
+        "wrong_law_citation_rate": "0.0525",
+        "should_refuse_accuracy": "0.4000",
+        "temporal_accuracy": "0.3232",
+        "scenario_accuracy": "0.3131"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "hybrid_no_rerank",
+      "run_label": "BM25 + chargram, no rerank",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_hybrid_no_rerank_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4444",
+        "partial_or_better": "0.7131",
+        "law_id_accuracy": "0.5152",
+        "section_accuracy": "0.5455",
+        "wrong_law_citation_rate": "0.0485",
+        "should_refuse_accuracy": "0.3556",
+        "temporal_accuracy": "0.3030",
+        "scenario_accuracy": "0.2424"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "hybrid_no_route",
+      "run_label": "Hybrid rerank, no route-aware retrieval",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_hybrid_no_route_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4444",
+        "partial_or_better": "0.7354",
+        "law_id_accuracy": "0.5010",
+        "section_accuracy": "0.5354",
+        "wrong_law_citation_rate": "0.0626",
+        "should_refuse_accuracy": "0.3111",
+        "temporal_accuracy": "0.2626",
+        "scenario_accuracy": "0.2929"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "rerank_no_heading",
+      "run_label": "Hybrid rerank, no heading overlap",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_rerank_no_heading_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4242",
+        "partial_or_better": "0.7253",
+        "law_id_accuracy": "0.4869",
+        "section_accuracy": "0.5616",
+        "wrong_law_citation_rate": "0.0667",
+        "should_refuse_accuracy": "0.2889",
+        "temporal_accuracy": "0.2525",
+        "scenario_accuracy": "0.2222"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "rerank_no_stem",
+      "run_label": "Hybrid rerank, no stem overlap",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_rerank_no_stem_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4364",
+        "partial_or_better": "0.7131",
+        "law_id_accuracy": "0.4970",
+        "section_accuracy": "0.5495",
+        "wrong_law_citation_rate": "0.0747",
+        "should_refuse_accuracy": "0.2667",
+        "temporal_accuracy": "0.2424",
+        "scenario_accuracy": "0.2626"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "rerank_no_route_bonus",
+      "run_label": "Hybrid rerank, no route bonus",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_rerank_no_route_bonus_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4404",
+        "partial_or_better": "0.7333",
+        "law_id_accuracy": "0.5071",
+        "section_accuracy": "0.5535",
+        "wrong_law_citation_rate": "0.0646",
+        "should_refuse_accuracy": "0.3556",
+        "temporal_accuracy": "0.2727",
+        "scenario_accuracy": "0.2626"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "rerank_similarity_only",
+      "run_label": "Hybrid rerank, similarity only",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_rerank_similarity_only_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4222",
+        "partial_or_better": "0.7051",
+        "law_id_accuracy": "0.5131",
+        "section_accuracy": "0.5475",
+        "wrong_law_citation_rate": "0.0626",
+        "should_refuse_accuracy": "0.3333",
+        "temporal_accuracy": "0.2626",
+        "scenario_accuracy": "0.2323"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "base",
+      "system_label": "Base",
+      "run_id": "hybrid_full",
+      "run_label": "Hybrid full",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_base_hybrid_full_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.4323",
+        "partial_or_better": "0.7253",
+        "law_id_accuracy": "0.5010",
+        "section_accuracy": "0.5576",
+        "wrong_law_citation_rate": "0.0646",
+        "should_refuse_accuracy": "0.2889",
+        "temporal_accuracy": "0.2525",
+        "scenario_accuracy": "0.2626"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "rag_v1_legacy",
+      "run_label": "Legacy lexical baseline (3097 lexical)",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_rag_v1_legacy_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2424",
+        "partial_or_better": "0.7293",
+        "law_id_accuracy": "0.1576",
+        "section_accuracy": "0.2040",
+        "wrong_law_citation_rate": "0.0626",
+        "should_refuse_accuracy": "0.6667",
+        "temporal_accuracy": "0.1616",
+        "scenario_accuracy": "0.1111"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "bm25_only",
+      "run_label": "BM25 only",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_bm25_only_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2404",
+        "partial_or_better": "0.7071",
+        "law_id_accuracy": "0.1576",
+        "section_accuracy": "0.2000",
+        "wrong_law_citation_rate": "0.0646",
+        "should_refuse_accuracy": "0.6889",
+        "temporal_accuracy": "0.1717",
+        "scenario_accuracy": "0.1010"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "chargram_only",
+      "run_label": "Chargram only",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_chargram_only_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2828",
+        "partial_or_better": "0.7980",
+        "law_id_accuracy": "0.1556",
+        "section_accuracy": "0.2343",
+        "wrong_law_citation_rate": "0.0586",
+        "should_refuse_accuracy": "0.7333",
+        "temporal_accuracy": "0.1919",
+        "scenario_accuracy": "0.1919"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "hybrid_no_rerank",
+      "run_label": "BM25 + chargram, no rerank",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_hybrid_no_rerank_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2626",
+        "partial_or_better": "0.7576",
+        "law_id_accuracy": "0.1556",
+        "section_accuracy": "0.2303",
+        "wrong_law_citation_rate": "0.0626",
+        "should_refuse_accuracy": "0.6889",
+        "temporal_accuracy": "0.1919",
+        "scenario_accuracy": "0.1616"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "hybrid_no_route",
+      "run_label": "Hybrid rerank, no route-aware retrieval",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_hybrid_no_route_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2525",
+        "partial_or_better": "0.7677",
+        "law_id_accuracy": "0.1657",
+        "section_accuracy": "0.2222",
+        "wrong_law_citation_rate": "0.0545",
+        "should_refuse_accuracy": "0.6667",
+        "temporal_accuracy": "0.1616",
+        "scenario_accuracy": "0.1212"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "rerank_no_heading",
+      "run_label": "Hybrid rerank, no heading overlap",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_rerank_no_heading_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2606",
+        "partial_or_better": "0.7717",
+        "law_id_accuracy": "0.1616",
+        "section_accuracy": "0.2283",
+        "wrong_law_citation_rate": "0.0646",
+        "should_refuse_accuracy": "0.7111",
+        "temporal_accuracy": "0.1818",
+        "scenario_accuracy": "0.1313"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "rerank_no_stem",
+      "run_label": "Hybrid rerank, no stem overlap",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_rerank_no_stem_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2646",
+        "partial_or_better": "0.7758",
+        "law_id_accuracy": "0.1697",
+        "section_accuracy": "0.2343",
+        "wrong_law_citation_rate": "0.0586",
+        "should_refuse_accuracy": "0.7111",
+        "temporal_accuracy": "0.1717",
+        "scenario_accuracy": "0.1313"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "rerank_no_route_bonus",
+      "run_label": "Hybrid rerank, no route bonus",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_rerank_no_route_bonus_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2444",
+        "partial_or_better": "0.7717",
+        "law_id_accuracy": "0.1657",
+        "section_accuracy": "0.2182",
+        "wrong_law_citation_rate": "0.0626",
+        "should_refuse_accuracy": "0.6444",
+        "temporal_accuracy": "0.1616",
+        "scenario_accuracy": "0.1111"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "rerank_similarity_only",
+      "run_label": "Hybrid rerank, similarity only",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_rerank_similarity_only_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2505",
+        "partial_or_better": "0.7636",
+        "law_id_accuracy": "0.1636",
+        "section_accuracy": "0.2242",
+        "wrong_law_citation_rate": "0.0586",
+        "should_refuse_accuracy": "0.6222",
+        "temporal_accuracy": "0.1616",
+        "scenario_accuracy": "0.1212"
+      }
+    },
+    {
+      "category": "retrieval",
+      "system_id": "finlex20k",
+      "system_label": "Finlex 20k",
+      "run_id": "hybrid_full",
+      "run_label": "Hybrid full",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/exp3_retrieval_finlex20k_hybrid_full_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2606",
+        "partial_or_better": "0.7798",
+        "law_id_accuracy": "0.1657",
+        "section_accuracy": "0.2303",
+        "wrong_law_citation_rate": "0.0606",
+        "should_refuse_accuracy": "0.7333",
+        "temporal_accuracy": "0.1919",
+        "scenario_accuracy": "0.1111"
+      }
+    }
+  ],
+  "rag_sft_ablation": [
+    {
+      "category": "rag_sft",
+      "system_id": "finlex20k_rag",
+      "system_label": "Finlex 20k + RAG",
+      "status": "ready",
+      "summary_json": "outputs/tables/final_testset_qwen35_9b_finlex_instruct_20k_bf16_lora_rag_full_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2606",
+        "partial_or_better": "0.7798",
+        "law_id_accuracy": "0.1657",
+        "section_accuracy": "0.2303",
+        "wrong_law_citation_rate": "0.0606",
+        "should_refuse_accuracy": "0.7333",
+        "temporal_accuracy": "0.1919",
+        "scenario_accuracy": "0.1111"
+      }
+    },
+    {
+      "category": "rag_sft",
+      "system_id": "rag_sft_no_oracle_rag",
+      "system_label": "RAG-SFT no-oracle + RAG",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_no_oracle_bf16_lora_rag_full_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2747",
+        "partial_or_better": "0.7374",
+        "law_id_accuracy": "0.2424",
+        "section_accuracy": "0.2727",
+        "wrong_law_citation_rate": "0.0343",
+        "should_refuse_accuracy": "0.2000",
+        "temporal_accuracy": "0.1616",
+        "scenario_accuracy": "0.1212"
+      }
+    },
+    {
+      "category": "rag_sft",
+      "system_id": "rag_sft_core_rag",
+      "system_label": "RAG-SFT oracle-only + RAG",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_core_bf16_lora_rag_full_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2646",
+        "partial_or_better": "0.7515",
+        "law_id_accuracy": "0.2162",
+        "section_accuracy": "0.2465",
+        "wrong_law_citation_rate": "0.0323",
+        "should_refuse_accuracy": "0.2000",
+        "temporal_accuracy": "0.1010",
+        "scenario_accuracy": "0.0909"
+      }
+    },
+    {
+      "category": "rag_sft",
+      "system_id": "rag_sft_refusal_only_rag",
+      "system_label": "RAG-SFT refusal-only + RAG",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_refusal_only_bf16_lora_rag_full_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2667",
+        "partial_or_better": "0.7515",
+        "law_id_accuracy": "0.2162",
+        "section_accuracy": "0.2505",
+        "wrong_law_citation_rate": "0.0323",
+        "should_refuse_accuracy": "0.2444",
+        "temporal_accuracy": "0.1313",
+        "scenario_accuracy": "0.0909"
+      }
+    },
+    {
+      "category": "rag_sft",
+      "system_id": "rag_sft_temporal_only_rag",
+      "system_label": "RAG-SFT temporal-only + RAG",
+      "status": "ready",
+      "summary_json": "outputs/ablation/exp3/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_temporal_only_bf16_lora_rag_full_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2566",
+        "partial_or_better": "0.7374",
+        "law_id_accuracy": "0.2000",
+        "section_accuracy": "0.2364",
+        "wrong_law_citation_rate": "0.0343",
+        "should_refuse_accuracy": "0.2889",
+        "temporal_accuracy": "0.0808",
+        "scenario_accuracy": "0.0909"
+      }
+    },
+    {
+      "category": "rag_sft",
+      "system_id": "rag_sft_rag",
+      "system_label": "RAG-SFT + RAG",
+      "status": "ready",
+      "summary_json": "outputs/tables/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_bf16_lora_rag_full_auto_eval_summary.json",
+      "metrics": {
+        "item_pass_rate": "0.2687",
+        "partial_or_better": "0.7434",
+        "law_id_accuracy": "0.2343",
+        "section_accuracy": "0.2626",
+        "wrong_law_citation_rate": "0.0384",
+        "should_refuse_accuracy": "0.3556",
+        "temporal_accuracy": "0.1111",
+        "scenario_accuracy": "0.1313"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "input_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_stratified.jsonl",
+  "chunks_jsonl": "data_processed/finlex_chunks/finlex_rag_chunks_v2.jsonl",
+  "output_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8_20k_rag_sft.jsonl",
+  "rows_total": 21890,
+  "rows_base": 20000,
+  "top_k": 5,
+  "allowed_chunk_splits": [
+    "train"
+  ],
+  "oracle_mode": "conditional",
+  "oracle_insertions": 927,
+  "refusal_rows_base": 1511,
+  "refusal_oversample_factor": 2,
+  "refusal_upsampled_rows_added": 1511,
+  "temporal_insufficient_rows_added": 379,
+  "retrieval_label_distribution": {
+    "scenario_application": 5035,
+    "statute_localization": 3737,
+    "grounded_answer": 4570,
+    "fact_definition": 4191,
+    "temporal_insufficient": 2343,
+    "answerability_refusal": 1058,
+    "temporal_sensitivity": 956
+  },
+  "retrieval_route_distribution": {
+    "scenario_application": 5437,
+    "statute_localization": 3739,
+    "grounded_answer": 5224,
+    "fact_definition": 4191,
+    "temporal_sensitivity": 3299
+  }
+}

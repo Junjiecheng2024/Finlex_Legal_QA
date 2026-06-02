@@ -1,0 +1,60 @@
+{
+  "predictions_path": "outputs/predictions/final_testset_qwen35_9b_finlex_instruct_20k_rag_sft_bf16_lora_rag_full.jsonl",
+  "items": 495,
+  "label_counts": {
+    "partial": 235,
+    "incorrect": 127,
+    "correct": 133
+  },
+  "item_pass_rate": 0.2687,
+  "item_partial_or_better_rate": 0.7434,
+  "macro_pass_rate_by_bucket": 0.2687,
+  "macro_pass_rate_by_domain": 0.2687,
+  "citation_present_rate": 0.4222,
+  "law_id_accuracy": 0.2343,
+  "section_accuracy": 0.2626,
+  "subsection_accuracy": 0.0,
+  "wrong_law_citation_rate": 0.0384,
+  "hallucination_rate_proxy": 0.0949,
+  "should_refuse_accuracy": 0.3556,
+  "over_refusal_rate": 0.0,
+  "temporal_accuracy": 0.1111,
+  "scenario_accuracy": 0.1313,
+  "negative_sample_accuracy": 0.3556,
+  "mean_scores": {
+    "legal_correctness_score": 1.3495,
+    "grounding_score": 1.4444,
+    "citation_score": 0.6061,
+    "completeness_score": 1.3192,
+    "refusal_score": 1.8848
+  },
+  "pass_rate_by_domain": {
+    "employment": 0.2606,
+    "housing": 0.297,
+    "welfare": 0.2485
+  },
+  "pass_rate_by_question_type": {
+    "fact_definition": 0.0808,
+    "statute_localization": 0.8889,
+    "grounded_answer": 0.1313,
+    "scenario_application": 0.1313,
+    "temporal_sensitivity": 0.1111
+  },
+  "partial_or_better_by_question_type": {
+    "fact_definition": 0.7475,
+    "statute_localization": 0.9091,
+    "grounded_answer": 0.7475,
+    "scenario_application": 0.7374,
+    "temporal_sensitivity": 0.5758
+  },
+  "error_type_counts": {
+    "missing_condition": 52,
+    "unsupported_claim": 47,
+    "wrong_law": 19,
+    "answer_incomplete": 111,
+    "wrong_conclusion": 7,
+    "wrong_section": 8,
+    "should_refuse_but_answered": 28,
+    "temporal_error": 12
+  }
+}

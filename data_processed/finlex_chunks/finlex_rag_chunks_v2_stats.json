@@ -1,0 +1,9 @@
+{
+  "total_chunks": 11343,
+  "section_chunks": 2732,
+  "subsection_chunks": 8611,
+  "entry_into_force_chunks": 0,
+  "source": "data_processed/finlex_chunks/finlex_rag_chunks_v2.jsonl",
+  "dropped_duplicate_subsection_chunks": 731,
+  "laws": 42
+}

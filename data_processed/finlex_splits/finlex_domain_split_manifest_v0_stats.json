@@ -1,0 +1,50 @@
+{
+  "domains": {
+    "employment": {
+      "test": {
+        "laws": 5,
+        "sections": 284
+      },
+      "train": {
+        "laws": 6,
+        "sections": 557
+      },
+      "val": {
+        "laws": 2,
+        "sections": 30
+      }
+    },
+    "housing": {
+      "test": {
+        "laws": 6,
+        "sections": 708
+      },
+      "train": {
+        "laws": 6,
+        "sections": 139
+      },
+      "val": {
+        "laws": 2,
+        "sections": 45
+      }
+    },
+    "welfare": {
+      "test": {
+        "laws": 7,
+        "sections": 668
+      },
+      "train": {
+        "laws": 6,
+        "sections": 217
+      },
+      "val": {
+        "laws": 2,
+        "sections": 84
+      }
+    }
+  },
+  "totals": {
+    "laws": 42,
+    "sections": 2732
+  }
+}

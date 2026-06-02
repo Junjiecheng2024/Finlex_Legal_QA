@@ -1,0 +1,272 @@
+{
+  "input_jsonl": "data_processed/lawinstruct_fi_sft_aligned_cleaned/lawinstruct_fi_sft_aligned_cleaned.jsonl",
+  "output_jsonl": "data_processed/lawinstruct_fi_sft_aligned_trainable/lawinstruct_fi_sft_aligned_trainable.jsonl",
+  "tokenizer_path": "models/Qwen3.5-27B-FP8",
+  "input_records": 965,
+  "output_records": 911,
+  "dropped_records": 54,
+  "drop_reasons": [
+    [
+      "answer_too_long_for_budget",
+      34
+    ],
+    [
+      "insufficient_prompt_budget",
+      20
+    ]
+  ],
+  "budget_config": {
+    "max_total_tokens": 4096,
+    "min_prompt_tokens": 512,
+    "head_ratio": 0.75,
+    "min_tail_tokens": 128,
+    "truncation_marker": "\n\n[... lyhennetty lakiteksti ...]\n\n"
+  },
+  "alt_budget_feasibility": {
+    "4096": {
+      "kept_records": 911,
+      "dropped_records": 54,
+      "answer_too_long_for_budget": 34,
+      "insufficient_prompt_budget": 20
+    },
+    "6144": {
+      "kept_records": 954,
+      "dropped_records": 11,
+      "answer_too_long_for_budget": 8,
+      "insufficient_prompt_budget": 3
+    },
+    "8192": {
+      "kept_records": 964,
+      "dropped_records": 1,
+      "answer_too_long_for_budget": 0,
+      "insufficient_prompt_budget": 1
+    }
+  },
+  "truncated_records": 880,
+  "untouched_records": 31,
+  "truncation_strategy_counts": [
+    [
+      "head_tail",
+      880
+    ],
+    [
+      "none",
+      31
+    ]
+  ],
+  "token_stats": {
+    "instruction_tokens": {
+      "min": 21,
+      "p50": 23,
+      "p90": 25,
+      "p95": 25,
+      "p99": 25,
+      "max": 25,
+      "avg": 23.18
+    },
+    "original_prompt_tokens": {
+      "min": 1492,
+      "p50": 11251,
+      "p90": 44433,
+      "p95": 65205,
+      "p99": 140247,
+      "max": 292945,
+      "avg": 20036.72
+    },
+    "trainable_prompt_tokens": {
+      "min": 542,
+      "p50": 2342,
+      "p90": 2892,
+      "p95": 3013,
+      "p99": 3190,
+      "max": 3320,
+      "avg": 2211.68
+    },
+    "answer_tokens": {
+      "min": 703,
+      "p50": 1713,
+      "p90": 2820,
+      "p95": 3048,
+      "p99": 3426,
+      "max": 3529,
+      "avg": 1839.88
+    },
+    "original_total_tokens": {
+      "min": 2729,
+      "p50": 13198,
+      "p90": 46265,
+      "p95": 68034,
+      "p99": 143187,
+      "max": 295627,
+      "avg": 21899.78
+    },
+    "trainable_total_tokens": {
+      "min": 2729,
+      "p50": 4096,
+      "p90": 4096,
+      "p95": 4096,
+      "p99": 4096,
+      "max": 4096,
+      "avg": 4074.74
+    }
+  },
+  "trainable_examples": [
+    {
+      "line_number": 3,
+      "original_prompt_tokens": 60023,
+      "trainable_prompt_tokens": 2501,
+      "answer_tokens": 1571,
+      "trainable_total_tokens": 4096,
+      "prompt_was_truncated": true,
+      "truncation_strategy": "head_tail",
+      "prompt_preview": "Lakiteksti:\n2.7.2019\nFI\nEuroopan unionin virallinen lehti\nL 177/3\nKOMISSION DELEGOITU ASETUS (EU) 2019/1122,\nannettu 12 päivänä maaliskuuta 2019,\nEuroopan parlamentin ja neuvoston direktiivin 2003/87/EY täydentämisestä u",
+      "answer_preview": "Unionin rekisteri päästökauppajärjestelmän päästöoikeuksista\nDelegoitu asetus (EU) 2019/1122 unionin rekisterin toiminnasta\nASETUKSEN TARKOITUS\nSen tarkoituksena on taata kaikkien "
+    },
+    {
+      "line_number": 4,
+      "original_prompt_tokens": 13320,
+      "trainable_prompt_tokens": 1912,
+      "answer_tokens": 2159,
+      "trainable_total_tokens": 4096,
+      "prompt_was_truncated": true,
+      "truncation_strategy": "head_tail",
+      "prompt_preview": "Lakiteksti:\n28.5.2019\nFI\nEuroopan unionin virallinen lehti\nL 140/6\nKOMISSION DELEGOITU ASETUS (EU) 2019/856,\nannettu 26 päivänä helmikuuta 2019,\nEuroopan parlamentin ja neuvoston direktiivin 2003/87/EY täydentämisestä in",
+      "answer_preview": "Päästökauppajärjestelmä – Innovaatiorahaston säännöt\nKomission delegoitu asetus (EU) 2019/856 innovaatiorahaston toiminnasta\nASETUKSEN TARKOITUS\nDirektiivillä2003/87/EY käyttöön ot"
+    },
+    {
+      "line_number": 5,
+      "original_prompt_tokens": 19536,
+      "trainable_prompt_tokens": 2587,
+      "answer_tokens": 1488,
+      "trainable_total_tokens": 4096,
+      "prompt_was_truncated": true,
+      "truncation_strategy": "head_tail",
+      "prompt_preview": "Lakiteksti:\n24.7.2020\nFI\nEuroopan unionin virallinen lehti\nL 240/4\nEuroopan unionin ja Kiinan kansantasavallan hallituksen välinen SOPIMUS\nsiviili-ilmailun turvallisuudesta\nEUROOPAN UNIONI\nja\nKIINAN KANSANTASAVALLAN HALL",
+      "answer_preview": "EU:n ja Kiinan välinen sopimus siviili-ilmailun turvallisuudesta\nEU:n ja Kiinan välinen siviili-ilmailun turvallisuutta koskeva sopimus\nPäätös (EU) 2020/1075 – EU:n ja Kiinan välis"
+    },
+    {
+      "line_number": 6,
+      "original_prompt_tokens": 33871,
+      "trainable_prompt_tokens": 2485,
+      "answer_tokens": 1588,
+      "trainable_total_tokens": 4096,
+      "prompt_was_truncated": true,
+      "truncation_strategy": "head_tail",
+      "prompt_preview": "Lakiteksti:\n11.6.2019\nFI\nEuroopan unionin virallinen lehti\nL 152/45\nKOMISSION TÄYTÄNTÖÖNPANOASETUS (EU) 2019/947,\nannettu 24 päivänä toukokuuta 2019,\nsäännöistä ja menetelmistä miehittämättömien ilma-alusten käytössä\n(ET",
+      "answer_preview": "Miehittämättömät ilma-alukset – käyttösäännöt ja menetelmät\nKomission täytäntöönpanoasetus (EU) 2019/945 säännöistä ja menetelmistä miehittämättömien ilma-alusten käytössä\nASETUKSE"
+    },
+    {
+      "line_number": 7,
+      "original_prompt_tokens": 49541,
+      "trainable_prompt_tokens": 2135,
+      "answer_tokens": 1938,
+      "trainable_total_tokens": 4096,
+      "prompt_was_truncated": true,
+      "truncation_strategy": "head_tail",
+      "prompt_preview": "Lakiteksti:\n11.6.2019\nFI\nEuroopan unionin virallinen lehti\nL 152/1\nKOMISSION DELEGOITU ASETUS (EU) 2019/945,\nannettu 12 päivänä maaliskuuta 2019,\nmiehittämättömistä ilma-alusjärjestelmistä ja kolmansien maiden miehittämä",
+      "answer_preview": "Miehittämättömät ilma-alusjärjestelmät – suunnittelua ja valmistusta koskevat vaatimukset\nDelegoitu asetus (EU) 2019/945 miehittämättömistä ilma-alusjärjestelmistä ja kolmansien ma"
+    }
+  ],
+  "dropped_examples": [
+    {
+      "line_number": 1,
+      "reason": "answer_too_long_for_budget",
+      "instruction_tokens": 23,
+      "prompt_tokens": 147865,
+      "answer_tokens": 4628,
+      "original_total_tokens": 152516,
+      "prompt_preview": "Lakiteksti:\n21.6.2019\nFI\nEuroopan unionin virallinen lehti\nL 166/26\nKOMISSION DELEGOITU ASETUS (EU) 2019/980,\nannettu 14 päivänä maaliskuuta 2019,\narvopapereiden yleisölle tarjoami",
+      "answer_preview": "Arvopapereiden yleisölle tarjoamisen tai kaupankäynnin kohteeksi säännellyllä markkinalla ottamisen yhteydessä julkaistava esite\nAsetus (EU) 2017/1129 arvopapereiden yleisölle tarj"
+    },
+    {
+      "line_number": 2,
+      "reason": "answer_too_long_for_budget",
+      "instruction_tokens": 23,
+      "prompt_tokens": 12879,
+      "answer_tokens": 5717,
+      "original_total_tokens": 18619,
+      "prompt_preview": "Lakiteksti:\n16.5.2019\nFI\nEuroopan unionin virallinen lehti\nL 127/23\nKOMISSION TÄYTÄNTÖÖNPANOPÄÄTÖS (EU) 2019/785,\nannettu 14 päivänä toukokuuta 2019,\nradiotaajuuksien yhdenmukaises",
+      "answer_preview": "Lyhyen kantaman laitteet, langattomat lähiverkot (RLAN), esineiden internet, ultralaajakaistateknologiaa (UWB) hyödyntävät laitteet ja älykkäät liikennejärjestelmät (ITS)\nKomission"
+    },
+    {
+      "line_number": 9,
+      "reason": "insufficient_prompt_budget",
+      "instruction_tokens": 25,
+      "prompt_tokens": 35547,
+      "answer_tokens": 3725,
+      "original_total_tokens": 39297,
+      "prompt_preview": "Lakiteksti:\n5.12.2019\nFI\nEuroopan unionin virallinen lehti\nL 315/209\nKOMISSION ASETUS (EU) 2019/2020,\nannettu 1 päivänä lokakuuta 2019,\nekologisen suunnittelun vaatimusten asettami",
+      "answer_preview": "Ekologinen suunnittelu ja energiamerkinnät – valonlähteet ja erilliset liitäntälaitteet\nAsetus (EU) 2019/2020 ekologisen suunnittelun vaatimusten asettamisesta valonlähteille ja er"
+    },
+    {
+      "line_number": 43,
+      "reason": "insufficient_prompt_budget",
+      "instruction_tokens": 24,
+      "prompt_tokens": 25466,
+      "answer_tokens": 4018,
+      "original_total_tokens": 29508,
+      "prompt_preview": "Lakiteksti:\n2.2.2016\nFI\nEuroopan unionin virallinen lehti\nL 25/1\nKOMISSION DELEGOITU ASETUS (EU) 2016/127,\nannettu 25 päivänä syyskuuta 2015,\nEuroopan parlamentin ja neuvoston aset",
+      "answer_preview": "Äidinmaidonkorvikkeet ja vieroitusvalmisteet – koostumus ja niistä annettavat tiedot\nAsetus (EU) 2016/127 asetuksen (EU) N:o 609/2013 täydentämisestä äidinmaidonkorvikkeiden ja vie"
+    },
+    {
+      "line_number": 56,
+      "reason": "answer_too_long_for_budget",
+      "instruction_tokens": 24,
+      "prompt_tokens": 51378,
+      "answer_tokens": 4551,
+      "original_total_tokens": 55953,
+      "prompt_preview": "Lakiteksti:\n14.10.2019\nFI\nEuroopan unionin virallinen lehti\nL 261/37\nKOMISSION TÄYTÄNTÖÖNPANOASETUS (EU) 2019/1715,\nannettu 30 päivänä syyskuuta 2019,\nvirallisen valvonnan tiedonha",
+      "answer_preview": "Virallisen valvonnan tiedonhallintajärjestelmä elintarvikeketjua koskevien sääntöjen noudattamisen varmistamiseksi\nTäytäntöönpanoasetus (EU) 2019/1715 – virallisen valvonnan tiedon"
+    },
+    {
+      "line_number": 60,
+      "reason": "answer_too_long_for_budget",
+      "instruction_tokens": 23,
+      "prompt_tokens": 194456,
+      "answer_tokens": 6533,
+      "original_total_tokens": 201012,
+      "prompt_preview": "Lakiteksti:\n5.6.2019\nFI\nEuroopan unionin virallinen lehti\nL 147/3\nVAPAAEHTOINEN KUMPPANUUSSOPIMUS\nMetsälainsäädännön soveltamisen valvontaa, metsähallintoa ja puukauppaa koskeva Eu",
+      "answer_preview": "Metsälainsäädännön soveltamisen valvontaa, metsähallintoa ja puutuotteiden kauppaa koskevat vapaaehtoiset kumppanuussopimukset\nMetsälainsäädännön soveltamisen valvontaa, metsähalli"
+    },
+    {
+      "line_number": 65,
+      "reason": "answer_too_long_for_budget",
+      "instruction_tokens": 23,
+      "prompt_tokens": 83241,
+      "answer_tokens": 6183,
+      "original_total_tokens": 89447,
+      "prompt_preview": "Lakiteksti:\n10.1.2020\nFI\nEuroopan unionin virallinen lehti\nL 6/15\nKOMISSION DELEGOITU DIREKTIIVI (EU) 2020/12,\nannettu 2 päivänä elokuuta 2019,\nEuroopan parlamentin ja neuvoston di",
+      "answer_preview": "Sisävesiliikenne – työpaikat ja taidot\nDelegoitu asetus (EU) 2020/473 direktiivin (EU) 2017/2397 täydentämisestä unionin pätevyyskirjoja, meripalvelukirjoja ja laivapäiväkirjoja ko"
+    },
+    {
+      "line_number": 123,
+      "reason": "answer_too_long_for_budget",
+      "instruction_tokens": 23,
+      "prompt_tokens": 90286,
+      "answer_tokens": 6400,
+      "original_total_tokens": 96709,
+      "prompt_preview": "Lakiteksti:\n1.7.2014\nFI\nEuroopan unionin virallinen lehti\nL 193/1\nKOMISSION ASETUS (EU) N:o 702/2014,\nannettu 25 päivänä kesäkuuta 2014,\ntiettyjen maa- ja metsätalousalan ja maaseu",
+      "answer_preview": "Valtiontuki — maatalous-, metsä-, kalastus- ja vesiviljelyalat\nAsetus (EU) N:o 717/2014 Euroopan unionin toiminnasta tehdyn sopimuksen 107 ja 108 artiklan soveltamisesta vähämerkit"
+    },
+    {
+      "line_number": 134,
+      "reason": "insufficient_prompt_budget",
+      "instruction_tokens": 24,
+      "prompt_tokens": 48390,
+      "answer_tokens": 3866,
+      "original_total_tokens": 52280,
+      "prompt_preview": "Lakiteksti:\nEUR-Lex - 42000A0922(02) - FI\nAvis juridique important\n|\n42000A0922(02)\nSchengenin säännöstö - Tarkastusten asteittaisesta lakkauttamisesta yhteisillä rajoilla 14 päivä",
+      "answer_preview": "Schengen-alue ja yhteistyö\nSchengenin säännöstö – Benelux-talousliiton valtioiden, Saksan liittotasavallan ja Ranskan tasavallan hallitusten välinen sopimus tarkastusten asteittais"
+    },
+    {
+      "line_number": 145,
+      "reason": "insufficient_prompt_budget",
+      "instruction_tokens": 25,
+      "prompt_tokens": 42035,
+      "answer_tokens": 3993,
+      "original_total_tokens": 46053,
+      "prompt_preview": "Lakiteksti:\n10.5.2019\nFI\nEuroopan unionin virallinen lehti\nL 122/1\nKOMISSION DELEGOITU ASETUS (EU) 2019/715,\nannettu 18 päivänä joulukuuta 2018,\nEuroopan parlamentin ja neuvoston a",
+      "answer_preview": "Erillisvirastoja koskeva varainhoidon puiteasetus\nDelegoitu asetus (EU) N:o 2019/715 asetuksen (EU, Euratom) N:o 2018/1046 70 artiklassa tarkoitettuja, SEUT-sopimuksen ja Euratomin"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Blackwell GPU machine: use CUDA 13 wheels for torch / torchvision.
+# This file is intended to cover the current thesis codebase in one place.
+# Non-Python tools such as screen / rg / hf login are outside pip requirements.
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+# Core GPU / model stack
+torch==2.12.0+cu130
+torchvision==0.27.0+cu130
+transformers==5.8.1
+peft==0.19.1
+accelerate==1.10.1
+bitsandbytes==0.48.1
+tokenizers==0.22.1
+safetensors==0.6.2
+huggingface_hub==1.15.0
+
+# Data / preprocessing
+datasets==4.1.1
+langdetect==1.0.9
+openai==2.38.0
+
+# Compatibility helpers commonly needed by HF model / processor loading
+pillow==11.3.0
+protobuf==6.32.0
+sentencepiece==0.2.1

@@ -1,0 +1,31 @@
+{
+  "lawinstruct_jsonl": "data_processed/lawinstruct_fi_sft_aligned_trainable/lawinstruct_fi_sft_aligned_trainable.jsonl",
+  "finlex_jsonl": "data_processed/finlex_sft/finlex_instruct_v1_teacher_train20k_train_merged_balancefill_cleaned_v8.jsonl",
+  "output_jsonl": "data_processed/mixed_sft/lawinstruct_plus_finlex_instruct_v1.jsonl",
+  "rows_total": 23014,
+  "rows_by_source": {
+    "lawinstruct": 911,
+    "finlex": 22103
+  },
+  "rows_by_domain": {
+    "generic_legal": 911,
+    "employment": 10440,
+    "housing": 5601,
+    "welfare": 6062
+  },
+  "rows_by_question_type": {
+    "summarization": 911,
+    "fact_definition": 4632,
+    "statute_localization": 4125,
+    "grounded_answer": 4469,
+    "scenario_application": 5124,
+    "temporal_sensitivity": 419,
+    "answerability_refusal": 1670,
+    "multi_turn_follow_up": 1664
+  },
+  "rows_by_answerability": {
+    "answerable": 21344,
+    "insufficient_evidence": 1670
+  },
+  "duplicate_ids": 0
+}
